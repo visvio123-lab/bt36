@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập 35 - Form Đăng Ký</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+      color: #1f2937; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 20px 16px;
+    }
+    .card { width: 100%; max-width: 440px; background-color: #ffffff; border-radius: 14px; padding: 32px 28px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); }
+    .card-header { text-align: center; margin-bottom: 24px; }
+    .card-header h1 { font-size: 1.6rem; color: #111827; margin-bottom: 6px; }
+    .card-header p { font-size: 0.92rem; color: #6b7280; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
+    .form-group input[type="text"], .form-group input[type="email"], .form-group input[type="password"] {
+      width: 100%; padding: 11px 14px; font-size: 0.96rem; border: 1.5px solid #d1d5db; border-radius: 8px; outline: none;
+    }
+    .form-group input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+    .form-group input.input-error { border-color: #dc2626; background-color: #fef2f2; }
+    .password-wrap { position: relative; display: flex; align-items: center; }
+    .password-wrap input { padding-right: 64px; }
+    .toggle-pw { position: absolute; right: 10px; background: none; border: none; color: #4b5563; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .hint { font-size: 0.8rem; color: #6b7280; margin-top: 5px; }
+    .error-text { display: block; font-size: 0.82rem; color: #dc2626; margin-top: 5px; min-height: 16px; }
+    .checkbox-group { display: flex; align-items: flex-start; gap: 10px; }
+    .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: #2563eb; cursor: pointer; }
+    .checkbox-group label { font-size: 0.9rem; font-weight: 400; color: #374151; cursor: pointer; margin-bottom: 0; }
+    .btn-submit { width: 100%; padding: 12px; margin-top: 10px; background-color: #2563eb; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .btn-submit:hover { background-color: #1d4ed8; }
+    .success-box { display: none; margin-top: 18px; padding: 14px 16px; border-radius: 8px; background-color: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.92rem; }
+    .success-box.show { display: block; }
+    .back-link { margin-top: 16px; color: #2563eb; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="card-header">
+      <h1>Đăng Ký Tài Khoản</h1>
+      <p>Vui lòng điền đầy đủ thông tin bên dưới</p>
+    </div>
+    <form id="registerForm" novalidate>
+      <div class="form-group">
+        <label for="fullName">Họ và tên</label>
+        <input type="text" id="fullName" placeholder="Nguyễn Văn A" />
+        <span class="error-text" id="nameError"></span>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="example@gmail.com" />
+        <span class="error-text" id="emailError"></span>
+      </div>
+      <div class="form-group">
+        <label for="password">Mật khẩu</label>
+        <div class="password-wrap">
+          <input type="password" id="password" placeholder="Nhập mật khẩu..." />
+          <button type="button" class="toggle-pw" id="togglePw">Hiện</button>
+        </div>
+        <p class="hint">Ít nhất 8 ký tự, gồm chữ hoa, chữ thường và chữ số.</p>
+        <span class="error-text" id="passwordError"></span>
+      </div>
+      <div class="form-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms" />
+          <label for="terms">Tôi đồng ý với các Điều khoản dịch vụ và Chính sách bảo mật.</label>
+        </div>
+        <span class="error-text" id="termsError"></span>
+      </div>
+      <button type="submit" class="btn-submit">Đăng ký</button>
+    </form>
+    <div id="successBox" class="success-box" role="status"></div>
+  </main>
+  <a class="back-link" href="index.html">&larr; Quay về trang chủ (index.html)</a>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const fullNameEl = document.getElementById("fullName");
+    const emailEl = document.getElementById("email");
+    const passwordEl = document.getElementById("password");
+    const termsEl = document.getElementById("terms");
+    const togglePwBtn = document.getElementById("togglePw");
+    const successBox = document.getElementById("successBox");
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+    const termsError = document.getElementById("termsError");
+
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+    togglePwBtn.addEventListener("click", () => {
+      const isHidden = passwordEl.type === "password";
+      passwordEl.type = isHidden ? "text" : "password";
+      togglePwBtn.textContent = isHidden ? "Ẩn" : "Hiện";
+    });
+    function setFieldError(inputEl, errorEl, message) {
+      errorEl.textContent = message;
+      if (inputEl.type !== "checkbox") inputEl.classList.toggle("input-error", Boolean(message));
+    }
+    async function hashPassword(plainText) {
+      if (window.crypto && crypto.subtle) {
+        const data = new TextEncoder().encode(plainText);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      return btoa(plainText);
+    }
+    function validateForm() {
+      let isValid = true;
+      if (fullNameEl.value.trim().length < 2) { setFieldError(fullNameEl, nameError, "Vui lòng nhập họ và tên (tối thiểu 2 ký tự)."); isValid = false; } else setFieldError(fullNameEl, nameError, "");
+      if (!EMAIL_REGEX.test(emailEl.value.trim().toLowerCase())) { setFieldError(emailEl, emailError, "Email không hợp lệ."); isValid = false; } else setFieldError(emailEl, emailError, "");
+      if (!PASSWORD_REGEX.test(passwordEl.value)) { setFieldError(passwordEl, passwordError, "Mật khẩu phải từ 8 ký tự, gồm chữ hoa, chữ thường và số."); isValid = false; } else setFieldError(passwordEl, passwordError, "");
+      if (!termsEl.checked) { setFieldError(termsEl, termsError, "Bạn cần đồng ý với điều khoản."); isValid = false; } else setFieldError(termsEl, termsError, "");
+      return isValid;
+    }
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      successBox.classList.remove("show");
+      if (!validateForm()) return;
+      const nameVal = fullNameEl.value.trim();
+      const emailVal = emailEl.value.trim().toLowerCase();
+      const passwordHash = await hashPassword(passwordEl.value);
+      let users = [];
+      try { users = JSON.parse(localStorage.getItem("registeredUsers")) || []; } catch { users = []; }
+      if (users.some((u) => u.email === emailVal)) { setFieldError(emailEl, emailError, "Email này đã được đăng ký."); return; }
+      users.push({ id: Date.now(), fullName: nameVal, email: emailVal, passwordHash, agreedTerms: true, createdAt: new Date().toISOString() });
+      localStorage.setItem("registeredUsers", JSON.stringify(users));
+      successBox.textContent = `Đăng ký thành công! Chào mừng ${nameVal} (${emailVal}). Dữ liệu đã được lưu vào LocalStorage.`;
+      successBox.classList.add("show");
+      form.reset();
+      passwordEl.type = "password"; togglePwBtn.textContent = "Hiện";
+    });
+  </script>
+</body>
+</html>

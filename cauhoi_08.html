@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Câu hỏi 08 - Lý thuyết JavaScript</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f6f9; color: #1e293b; padding: 28px 16px; line-height: 1.6;
+    }
+    .container { max-width: 880px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 32px 28px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
+    .back-link { display: inline-block; margin-bottom: 16px; color: #2563eb; text-decoration: none; font-weight: 600; }
+    .back-link:hover { text-decoration: underline; }
+    h1 { font-size: 1.75rem; color: #1e3a8a; border-bottom: 2px solid #dbeafe; padding-bottom: 12px; margin-bottom: 22px; }
+    h2 { font-size: 1.2rem; color: #1d4ed8; margin: 22px 0 8px; }
+    p, li { margin-bottom: 8px; font-size: 0.97rem; }
+    ul { padding-left: 22px; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 0.92rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+    th { background-color: #1e3a8a; color: #fff; }
+    pre { background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; margin: 10px 0 14px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="index.html">&larr; Quay về trang chủ (index.html)</a>
+    <h1>Câu hỏi 08 – Lý thuyết JavaScript</h1>
+
+    <h2>1. JavaScript là gì? Công dụng trong thiết kế web</h2>
+    <p><strong>JavaScript (JS)</strong> là ngôn ngữ lập trình kịch bản chạy trên trình duyệt web (và phía server với Node.js), đảm nhiệm hành vi, logic xử lý và sự tương tác của trang web.</p>
+    <ul>
+      <li><strong>Thao tác DOM:</strong> Thêm, sửa, xóa nội dung HTML và thay đổi CSS động không cần tải lại trang.</li>
+      <li><strong>Xử lý sự kiện:</strong> Phản hồi hành động người dùng (click, nhập liệu, cuộn trang...).</li>
+      <li><strong>Kiểm tra biểu mẫu (Form Validation):</strong> Xác thực dữ liệu trước khi gửi lên máy chủ.</li>
+      <li><strong>Giao tiếp bất đồng bộ (AJAX / Fetch API):</strong> Gửi/nhận dữ liệu ngầm theo thời gian thực.</li>
+    </ul>
+
+    <h2>2. Các kiểu dữ liệu chính trong JavaScript</h2>
+    <ul>
+      <li><strong>Nhóm nguyên thủy (Primitive – lưu trong Stack):</strong> String, Number, BigInt, Boolean, Undefined, Null, Symbol.</li>
+      <li><strong>Nhóm tham chiếu (Reference – lưu trong Heap):</strong> Object, Array, Function, Date, RegExp...</li>
+    </ul>
+
+    <h2>3. Sự khác biệt giữa var, let và const</h2>
+    <table>
+      <tr><th>Tiêu chí</th><th>var</th><th>let</th><th>const</th></tr>
+      <tr><td><strong>Phạm vi (Scope)</strong></td><td>Function / Global scope</td><td>Block scope ({})</td><td>Block scope ({})</td></tr>
+      <tr><td><strong>Khai báo lại</strong></td><td>Được phép</td><td>Không được phép</td><td>Không được phép</td></tr>
+      <tr><td><strong>Gán lại giá trị</strong></td><td>Được phép</td><td>Được phép</td><td>Không được phép</td></tr>
+      <tr><td><strong>Hoisting</strong></td><td>Có (khởi tạo undefined)</td><td>Có (nằm trong TDZ)</td><td>Có (nằm trong TDZ)</td></tr>
+    </table>
+
+    <h2>4. JavaScript có phải là ngôn ngữ lập trình đơn luồng không?</h2>
+    <p><strong>Có.</strong> JavaScript là ngôn ngữ <strong>đơn luồng (single-threaded)</strong>, chỉ có 1 Call Stack và thực thi từng tác vụ một. Tuy nhiên JS vẫn xử lý bất đồng bộ mượt mà nhờ cơ chế <strong>Event Loop</strong>, Web APIs và Callback Queue do trình duyệt/Node.js cung cấp.</p>
+
+    <h2>5. Toán tử delete trong JavaScript có tác dụng gì?</h2>
+    <p><code>delete</code> là một <strong>toán tử (operator)</strong> dùng để <strong>xóa một thuộc tính (property) khỏi đối tượng (Object)</strong>. Trả về <code>true</code> nếu xóa thành công và <code>false</code> nếu không thể xóa. Không xóa được biến <code>var/let/const</code>, và khi dùng trên mảng sẽ để lại khoảng trống (<code>empty</code>) mà không giảm <code>length</code>.</p>
+    <pre>const student = { name: "Lan", age: 20 };
+delete student.age;
+console.log(student); // { name: "Lan" }</pre>
+  </main>
+</body>
+</html>
